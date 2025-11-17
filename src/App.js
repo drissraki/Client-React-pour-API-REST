@@ -1,23 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from 'react';
+import CompteForm from './components/CompteForm';
+import CompteList from './components/CompteList';
+import axios from 'axios';
+import API_BASE_URL from './Config';
 
 function App() {
+  const [comptes, setComptes] = useState([]);
+  useEffect(() => {
+    axios.get(`${API_BASE_URL}/comptes`)
+      .then(response => setComptes(response.data))
+      .catch(error => console.error(error));
+  }, []);
+  const addCompte = (compte) => {
+    setComptes(prev => [...prev, compte]);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container mt-4">
+      <h1>Gestion des Comptes</h1>
+      <CompteForm onAdd={addCompte} />
+      <CompteList comptes={comptes} />
     </div>
   );
 }
